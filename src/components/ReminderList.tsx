@@ -1,13 +1,13 @@
 import { memo } from 'react';
 import { browser } from 'wxt/browser';
-import type { Reminder } from '@/types/reminder';
+import type { Reminder, ReminderSchedule } from '@/types/reminder';
 import { ReminderItem } from '@/components/ReminderItem/ReminderItem';
 import { Card, CardContent } from '@/components/ui/card';
 
 interface ReminderListProps {
     reminders: Reminder[];
     onDelete: (id: string) => void;
-    onEdit: (id: string, updates: Partial<Reminder>) => void;
+    onEdit: (id: string, updates: ReminderSchedule) => void;
     onError?: (message: string) => void;
 }
 

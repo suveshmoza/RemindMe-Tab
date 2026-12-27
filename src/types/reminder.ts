@@ -25,3 +25,5 @@ export interface Reminder {
     snoozedUntil?: number; // timestamp in milliseconds
     recurrence?: RecurrenceRule;
 }
+
+export type ReminderSchedule = Pick<Reminder, 'triggerTime' | 'recurrence'>;

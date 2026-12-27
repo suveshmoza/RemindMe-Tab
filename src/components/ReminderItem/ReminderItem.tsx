@@ -1,6 +1,6 @@
 import { format, formatDistanceToNow } from 'date-fns';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
-import type { Reminder } from '@/types/reminder';
+import type { Reminder, ReminderSchedule, RecurrenceRule } from '@/types/reminder';
 import { getTriggerTime, isValidFutureTime } from '@/utils/reminder-helpers';
 import { formatRecurrenceLabel } from '@/utils/recurrence';
 import { Edit2, Trash2 } from 'lucide-react';
@@ -12,7 +12,7 @@ import { ReminderItemEditor } from './ReminderItemEditor';
 interface ReminderItemProps {
     reminder: Reminder;
     onDelete: (id: string) => void;
-    onEdit: (id: string, updates: Partial<Reminder>) => void;
+    onEdit: (id: string, updates: ReminderSchedule) => void;
     onError?: (message: string) => void;
 }
 
@@ -65,7 +65,7 @@ export const ReminderItem = memo(function ReminderItem({
 
     // Memoize event handlers
     const handleSave = useCallback(
-        (recurrence?: import('@/types/reminder').RecurrenceRule) => {
+        (recurrence?: RecurrenceRule) => {
             const dateTime = new Date(`${date}T${time}`);
             const newTriggerTime = dateTime.getTime();
 
@@ -81,8 +81,7 @@ export const ReminderItem = memo(function ReminderItem({
 
             onEdit(reminder.id, {
                 triggerTime: newTriggerTime,
-                snoozedUntil: undefined,
-                recurrence: recurrence ?? undefined,
+                recurrence,
             });
             setIsEditing(false);
         },
