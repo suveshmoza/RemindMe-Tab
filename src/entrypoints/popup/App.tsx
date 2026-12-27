@@ -15,7 +15,7 @@ import type { ReminderSchedule } from '@/types/reminder';
 import { storage } from 'wxt/utils/storage';
 
 function App() {
-    const [showList, setShowList] = useState(false);
+    const [showList, setShowList] = useState<boolean | null>(null);
     const [pendingRecurrenceReminderId, setPendingRecurrenceReminderId] = useState<string | null>(
         null
     );
@@ -31,7 +31,14 @@ function App() {
     } = useReminders();
     const { toasts, showError, showSuccess, removeToast } = useToast();
 
-    const loading = tabLoading || remindersLoading;
+    const loading = tabLoading || showList === null;
+
+    // Choose the opening screen once. Later refreshes must preserve the user's view.
+    useEffect(() => {
+        if (!remindersLoading && showList === null) {
+            setShowList(reminders.length > 0);
+        }
+    }, [remindersLoading, reminders.length, showList]);
 
     // Check for pending recurrence from notification on mount + listen for changes
     useEffect(() => {
@@ -132,21 +139,23 @@ function App() {
                     <img src={iconUrl} alt='' width='33' height='33' />
                     RemindMe Tab
                 </h1>
-                <button
-                    type='button'
-                    className='switch-view'
-                    onClick={() => setShowList(!showList)}
-                >
-                    {showList ? (
-                        <>
-                            <Plus size={16} /> New reminder
-                        </>
-                    ) : (
-                        <>
-                            <List size={16} /> Reminders <span>{reminders.length}</span>
-                        </>
-                    )}
-                </button>
+                {!loading && (
+                    <button
+                        type='button'
+                        className='switch-view'
+                        onClick={() => setShowList(!showList)}
+                    >
+                        {showList ? (
+                            <>
+                                <Plus size={16} /> New reminder
+                            </>
+                        ) : (
+                            <>
+                                <List size={16} /> Reminders <span>{reminders.length}</span>
+                            </>
+                        )}
+                    </button>
+                )}
             </header>
             <main key={showList ? 'list' : 'new'} className='content'>
                 {loading ? (
