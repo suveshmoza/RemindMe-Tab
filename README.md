@@ -1,6 +1,6 @@
 <div align="center">
   <picture>
-    <img src="https://iili.io/qYU1FsI.png" alt="RemindMe Tab" width="96" height="96">
+    <img src="src/assets/icon.svg" alt="RemindMe Tab" width="96" height="96">
   </picture>
 
 <h1>RemindMe Tab</h1>
