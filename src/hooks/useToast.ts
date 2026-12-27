@@ -11,7 +11,7 @@ export function useToast() {
 
     const showToast = useCallback((message: string, type: Toast['type'] = 'error') => {
         const id = `${Date.now()}-${Math.random()}`;
-        setToasts((prev) => [...prev, { id, message, type }]);
+        setToasts([{ id, message, type }]);
     }, []);
 
     const removeToast = useCallback((id: string) => {

@@ -1,59 +1,52 @@
-import { memo } from 'react';
-import { browser } from 'wxt/browser';
+import { Bell } from 'lucide-react';
 import type { Reminder, ReminderSchedule } from '@/types/reminder';
 import { ReminderItem } from '@/components/ReminderItem/ReminderItem';
-import { Card, CardContent } from '@/components/ui/card';
+import { getTriggerTime } from '@/utils/reminder-helpers';
 
 interface ReminderListProps {
     reminders: Reminder[];
     onDelete: (id: string) => void;
     onEdit: (id: string, updates: ReminderSchedule) => void;
     onError?: (message: string) => void;
+    onNew: () => void;
 }
 
-export const ReminderList = memo(function ReminderList({
-    reminders,
-    onDelete,
-    onEdit,
-    onError,
-}: ReminderListProps) {
+export function ReminderList({ reminders, onDelete, onEdit, onError, onNew }: ReminderListProps) {
     if (reminders.length === 0) {
         return (
-            <Card className='bg-background/50 border-none shadow-none hover:shadow-none'>
-                <CardContent className='pt-6 flex flex-col items-center justify-center'>
-                    <img
-                        src={browser.runtime.getURL('/doodle.jpg')}
-                        alt='RemindMe Tab'
-                        className='w-48 h-48 object-contain opacity-80 mix-blend-multiply dark:mix-blend-screen'
-                        loading='lazy'
-                    />
-                    <p className='text-center text-muted-foreground text-lg font-medium'>
-                        No active reminders
-                    </p>
-                    <p className='text-center text-muted-foreground/70 text-sm'>
-                        Click the + button to add one
-                    </p>
-                </CardContent>
-            </Card>
+            <div className='empty-list'>
+                <div className='empty-bell'>
+                    <Bell size={34} strokeWidth={1.75} />
+                </div>
+                <h2 className='headline'>
+                    All <em>clear.</em>
+                </h2>
+                <p>No active reminders. Set one for this tab to come back to it later.</p>
+                <button className='primary-action' onClick={onNew}>
+                    Set a reminder
+                </button>
+            </div>
         );
     }
 
+    const upcoming = [...reminders].sort((a, b) => getTriggerTime(a) - getTriggerTime(b));
     return (
         <>
-            <h2 className='font-bold text-xl'>Active Reminders</h2>
-            <p className='text-muted-foreground text-sm'>Manage your tab reminders</p>
-
-            <div className='space-y-2 mt-2'>
-                {reminders.map((reminder) => (
-                    <ReminderItem
-                        key={reminder.id}
-                        reminder={reminder}
-                        onDelete={onDelete}
-                        onEdit={onEdit}
-                        onError={onError}
-                    />
+            <h2 className='headline'>
+                Your <em>reminders.</em>
+            </h2>
+            <ul className='space-y-3'>
+                {upcoming.map((reminder) => (
+                    <li key={reminder.id}>
+                        <ReminderItem
+                            reminder={reminder}
+                            onDelete={onDelete}
+                            onEdit={onEdit}
+                            onError={onError}
+                        />
+                    </li>
                 ))}
-            </div>
+            </ul>
         </>
     );
-});
+}

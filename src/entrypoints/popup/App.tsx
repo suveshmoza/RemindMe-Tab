@@ -1,28 +1,21 @@
 import { RecurrenceFromNotificationPicker } from '@/components/RecurrenceFromNotificationPicker';
 import { ReminderForm } from '@/components/ReminderForm';
 import { ReminderList } from '@/components/ReminderList';
-import { Button } from '@/components/ui/button';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
 import { ToastContainer } from '@/components/ui/toast';
 import { PENDING_RECURRENCE_STORAGE_KEY } from '@/constants';
 import { useCurrentTab } from '@/hooks/useCurrentTab';
 import { useReminders } from '@/hooks/useReminders';
 import { useStorageListener } from '@/hooks/useStorageListener';
 import { useToast } from '@/hooks/useToast';
-import type { ReminderFormData } from '@/types/reminder-form-data';
-import { Plus } from 'lucide-react';
+import { List, Plus } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { browser } from 'wxt/browser';
+import iconUrl from '@/assets/icon.svg';
+import type { ReminderFormData } from '@/types/reminder-form-data';
+import type { ReminderSchedule } from '@/types/reminder';
 import { storage } from 'wxt/utils/storage';
 
 function App() {
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [showList, setShowList] = useState(false);
     const [pendingRecurrenceReminderId, setPendingRecurrenceReminderId] = useState<string | null>(
         null
     );
@@ -93,21 +86,22 @@ function App() {
         async (data: ReminderFormData) => {
             try {
                 await createReminder(data);
-                setIsDialogOpen(false);
+                setShowList(true);
+                showSuccess('Reminder set');
             } catch (error) {
                 const message =
                     error instanceof Error ? error.message : 'Failed to create reminder';
                 showError(message);
             }
         },
-        [createReminder, showError]
+        [createReminder, showError, showSuccess]
     );
 
     const handleUpdateReminder = useCallback(
-        async (id: string, updates: Parameters<typeof updateReminder>[1]) => {
+        async (id: string, updates: ReminderSchedule) => {
             try {
                 await updateReminder(id, updates);
-                showSuccess('Reminder updated successfully');
+                showSuccess('Reminder updated');
             } catch (error) {
                 const message =
                     error instanceof Error ? error.message : 'Failed to update reminder';
@@ -121,7 +115,7 @@ function App() {
         async (id: string) => {
             try {
                 await deleteReminder(id);
-                showSuccess('Reminder deleted successfully');
+                showSuccess('Reminder deleted');
             } catch (error) {
                 const message =
                     error instanceof Error ? error.message : 'Failed to delete reminder';
@@ -131,68 +125,54 @@ function App() {
         [deleteReminder, showSuccess, showError]
     );
 
-    const handleFormSubmit = useCallback(
-        async (data: ReminderFormData) => {
-            await handleCreateReminder(data);
-        },
-        [handleCreateReminder]
-    );
-
-    const handleOpenDialog = useCallback(() => setIsDialogOpen(true), []);
-    const handleDialogChange = useCallback((open: boolean) => setIsDialogOpen(open), []);
-
-    if (loading) {
-        return (
-            <div className='p-4 w-96'>
-                <p className='text-center'>Loading...</p>
-            </div>
-        );
-    }
-
     return (
-        <div className='p-4 w-96 h-[500px] overflow-y-auto'>
-            <div className='flex items-center justify-between mb-4'>
-                <div className='flex items-center gap-3'>
-                    <div className='rounded-2xl'>
-                        <img
-                            src={browser.runtime.getURL('/icons/48.png')}
-                            alt='RemindMe Tab'
-                            width={28}
-                            height={28}
-                            loading='eager'
-                        />
-                    </div>
-                    <h1 className='text-2xl font-bold bg-linear-to-r from-primary to-blue-400 bg-clip-text text-transparent tracking-tight'>
-                        RemindMe Tab
-                    </h1>
-                </div>
-                <Button size='icon' onClick={handleOpenDialog} className='h-8 w-8'>
-                    <Plus className='h-4 w-4' />
-                </Button>
-            </div>
-
-            <ReminderList
-                reminders={reminders}
-                onDelete={handleDeleteReminder}
-                onEdit={handleUpdateReminder}
-                onError={showError}
-            />
-
-            <Dialog open={isDialogOpen} onOpenChange={handleDialogChange}>
-                <DialogContent className='max-h-[85vh]'>
-                    <DialogHeader>
-                        <DialogTitle>Create Reminder</DialogTitle>
-                        <DialogDescription>Set a reminder for the current tab</DialogDescription>
-                    </DialogHeader>
-                    <div className='overflow-y-auto max-h-[calc(85vh-8rem)]'>
+        <div className='popup'>
+            <header className='masthead'>
+                <h1>
+                    <img src={iconUrl} alt='' width='33' height='33' />
+                    RemindMe Tab
+                </h1>
+                <button
+                    type='button'
+                    className='switch-view'
+                    onClick={() => setShowList(!showList)}
+                >
+                    {showList ? (
+                        <>
+                            <Plus size={16} /> New reminder
+                        </>
+                    ) : (
+                        <>
+                            <List size={16} /> Reminders <span>{reminders.length}</span>
+                        </>
+                    )}
+                </button>
+            </header>
+            <main key={showList ? 'list' : 'new'} className='content'>
+                {loading ? (
+                    <p role='status' className='text-center'>
+                        Loading…
+                    </p>
+                ) : showList ? (
+                    <ReminderList
+                        reminders={reminders}
+                        onDelete={handleDeleteReminder}
+                        onEdit={handleUpdateReminder}
+                        onError={showError}
+                        onNew={() => setShowList(false)}
+                    />
+                ) : (
+                    <>
+                        <h2 className='headline'>
+                            Remind me <em>later.</em>
+                        </h2>
                         <ReminderForm
-                            onSubmit={handleFormSubmit}
+                            onSubmit={handleCreateReminder}
                             currentTab={currentTab || undefined}
                         />
-                    </div>
-                </DialogContent>
-            </Dialog>
-
+                    </>
+                )}
+            </main>
             <RecurrenceFromNotificationPicker
                 open={!!pendingRecurrenceReminderId}
                 onPick={handleRecurrencePick}

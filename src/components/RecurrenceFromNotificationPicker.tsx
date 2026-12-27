@@ -48,8 +48,10 @@ export function RecurrenceFromNotificationPicker({
         >
             <DialogContent showCloseButton={false}>
                 <DialogHeader>
-                    <DialogTitle>Set Recurring Reminder</DialogTitle>
-                    <DialogDescription>Choose how often to repeat this reminder</DialogDescription>
+                    <DialogTitle>Repeat reminder</DialogTitle>
+                    <DialogDescription>
+                        Choose how often to get a reminder for this tab.
+                    </DialogDescription>
                 </DialogHeader>
 
                 <div className='space-y-4'>
@@ -67,19 +69,23 @@ export function RecurrenceFromNotificationPicker({
                     </div>
 
                     <div className='space-y-2'>
-                        <Label className='text-sm font-medium'>Custom interval</Label>
+                        <Label className='text-sm font-medium' htmlFor='custom-interval'>
+                            Custom interval
+                        </Label>
                         <div className='flex gap-2'>
                             <Input
                                 type='number'
+                                id='custom-interval'
                                 min='1'
                                 placeholder='Value'
                                 value={customValue}
                                 onChange={(e) => setCustomValue(e.target.value)}
-                                className='flex-1'
+                                className='flex-1 h-9 min-w-0 rounded-md border border-input text-sm shadow-none'
                             />
                             <div className='flex-1'>
                                 <NativeSelect
                                     className='w-full'
+                                    aria-label='Interval unit'
                                     value={customUnit}
                                     onChange={(e) =>
                                         setCustomUnit(e.target.value as 'minutes' | 'hours')
@@ -91,7 +97,7 @@ export function RecurrenceFromNotificationPicker({
                             </div>
                         </div>
                         <Button className='w-full' onClick={handleCustomSubmit}>
-                            Set Custom Interval
+                            Set interval
                         </Button>
                     </div>
 
