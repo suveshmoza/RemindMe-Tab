@@ -50,6 +50,7 @@ export function useReminders(): UseRemindersReturn {
                     tabId: data.tabId,
                     url: data.url,
                     title: data.title,
+                    ...(data.faviconData && { faviconData: data.faviconData }),
                     triggerTime: data.triggerTime,
                     createdAt: Date.now(),
                     ...(data.recurrence ? { recurrence: data.recurrence } : {}),

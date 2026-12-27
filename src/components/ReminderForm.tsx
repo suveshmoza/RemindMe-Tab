@@ -1,5 +1,5 @@
 import { format, isValid } from 'date-fns';
-import { Bell, CalendarDays, Clock3, Globe } from 'lucide-react';
+import { Bell, CalendarDays, Clock3 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import type { TimeMode, DurationUnit } from '@/types/reminder-form';
 import type { ReminderFormData } from '@/types/reminder-form-data';
@@ -8,6 +8,8 @@ import type { TabInfo } from '@/types/tab';
 import { DEFAULT_REMINDER_DELAY_MS } from '@/constants';
 import { isValidFutureTime } from '@/utils/reminder-helpers';
 import { NativeSelect } from '@/components/ui/native-select';
+import { SiteIcon } from '@/components/SiteIcon';
+import { siteDetails } from '@/utils/site';
 
 interface ReminderFormProps {
     onSubmit: (data: ReminderFormData) => Promise<void>;
@@ -22,16 +24,8 @@ const presets = [
 ];
 const minutesPerUnit = { minutes: 1, hours: 60, days: 1440 };
 
-function tabDomain(url: string) {
-    try {
-        const parsed = new URL(url);
-        return parsed.hostname.replace(/^www\./, '') || parsed.protocol;
-    } catch {
-        return url;
-    }
-}
-
 export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
+    const site = currentTab && siteDetails(currentTab.url, currentTab.faviconData);
     const [mode, setMode] = useState<TimeMode>('duration');
     const [preset, setPreset] = useState<number | null>(30);
     const [duration, setDuration] = useState('');
@@ -71,6 +65,7 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
                 triggerTime,
                 title: currentTab.title,
                 url: currentTab.url,
+                faviconData: currentTab.faviconData,
                 tabId: currentTab.id,
                 ...(recurrence && { recurrence }),
             });
@@ -81,17 +76,15 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
 
     return (
         <form onSubmit={handleSubmit} className='composer'>
-            {currentTab ? (
+            {currentTab && site ? (
                 <div className='current-tab'>
-                    <span>
-                        <Globe size={20} aria-hidden />
-                    </span>
+                    <SiteIcon src={site.iconUrl} />
                     <div className='min-w-0'>
                         <p className='truncate' title={currentTab.title}>
                             {currentTab.title}
                         </p>
                         <p className='truncate' title={currentTab.url}>
-                            {tabDomain(currentTab.url)}
+                            {site.hostname}
                         </p>
                     </div>
                 </div>

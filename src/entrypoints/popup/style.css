@@ -114,7 +114,7 @@ body {
     padding: 11px 12px;
     background: #f1f6fc;
 }
-.current-tab span {
+.site-icon {
     background: white;
     color: var(--color-primary);
     border: 1px solid #e1eafb;
@@ -124,6 +124,11 @@ body {
     height: 36px;
     border-radius: 11px;
     flex-shrink: 0;
+}
+.site-icon img {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
 }
 .current-tab p:first-child {
     font-weight: 640;

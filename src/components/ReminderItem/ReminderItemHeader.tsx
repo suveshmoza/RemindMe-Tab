@@ -1,25 +1,24 @@
-import { memo, useMemo } from 'react';
-import { ArrowUpRight, Globe } from 'lucide-react';
+import { memo } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { SiteIcon } from '@/components/SiteIcon';
+import { siteDetails } from '@/utils/site';
 
 interface ReminderItemHeaderProps {
     title: string;
     url: string;
+    faviconData?: string;
 }
 
 export const ReminderItemHeader = memo(function ReminderItemHeader({
     title,
     url,
+    faviconData,
 }: ReminderItemHeaderProps) {
-    const hostname = useMemo(() => {
-        try {
-            return new URL(url).hostname.replace(/^www\./, '') || url;
-        } catch {
-            return url;
-        }
-    }, [url]);
+    const { hostname, iconUrl } = siteDetails(url, faviconData);
 
     return (
-        <div className='flex items-center gap-3'>
+        <div className='flex items-center gap-2.5'>
+            <SiteIcon src={iconUrl} />
             <div className='min-w-0 flex-1'>
                 <h4
                     className='truncate text-[15px] font-bold leading-5 tracking-tight'
@@ -27,12 +26,9 @@ export const ReminderItemHeader = memo(function ReminderItemHeader({
                 >
                     {title}
                 </h4>
-                <div className='mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground'>
-                    <Globe className='size-3 shrink-0' aria-hidden='true' />
-                    <span className='truncate' title={url}>
-                        {hostname}
-                    </span>
-                </div>
+                <p className='mt-0.5 truncate text-xs text-muted-foreground' title={url}>
+                    {hostname}
+                </p>
             </div>
             <a
                 href={url}

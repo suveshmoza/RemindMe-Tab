@@ -20,6 +20,7 @@ export interface Reminder {
     tabId: number;
     url: string;
     title: string;
+    faviconData?: string;
     triggerTime: number; // timestamp in milliseconds
     createdAt: number; // timestamp in milliseconds
     snoozedUntil?: number; // timestamp in milliseconds

@@ -102,7 +102,11 @@ export const ReminderItem = memo(function ReminderItem({
 
     return (
         <article className='rounded-[18px] border border-border bg-white p-3.5 text-foreground shadow-[0_3px_12px_rgba(16,32,60,0.07)]'>
-            <ReminderItemHeader title={reminder.title} url={reminder.url} />
+            <ReminderItemHeader
+                title={reminder.title}
+                url={reminder.url}
+                faviconData={reminder.faviconData}
+            />
             {isEditing ? (
                 <ReminderItemEditor
                     date={date}

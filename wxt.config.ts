@@ -9,11 +9,20 @@ export default defineConfig({
     }),
     outDir: 'dist',
     srcDir: 'src',
-    manifest: {
+    manifest: ({ browser, manifestVersion }) => ({
         name: 'RemindMe Tab',
         version: '2.0.1',
         description: 'Set reminders for tabs so you never lose track of pages you want to revisit.',
-        permissions: ['alarms', 'storage', 'notifications', 'tabs', 'activeTab'],
+        permissions: [
+            'alarms',
+            'storage',
+            'notifications',
+            'tabs',
+            'activeTab',
+            ...(manifestVersion === 3 && (browser === 'chrome' || browser === 'edge')
+                ? ['favicon' as const]
+                : []),
+        ],
         background: {
             service_worker: 'background.js',
             type: 'module',
@@ -30,5 +39,5 @@ export default defineConfig({
                 },
             },
         },
-    },
+    }),
 });
