@@ -30,8 +30,8 @@ export function OptionMenu<T extends string>({
                 <ChevronDown className='size-4 text-muted-foreground' aria-hidden />
             </Menu.Trigger>
             <Menu.Portal>
-                <Menu.Positioner sideOffset={5} align='end' className='z-60'>
-                    <Menu.Popup className='max-h-[var(--available-height)] min-w-[var(--anchor-width)] overflow-y-auto rounded-xl border border-border bg-white p-1 text-[13px] font-medium text-foreground shadow-lg outline-none'>
+                <Menu.Positioner sideOffset={5} align='end' className='z-(--z-index-menu)'>
+                    <Menu.Popup className='max-h-[var(--available-height)] min-w-[var(--anchor-width)] overflow-y-auto rounded-xl border border-border bg-card p-1 text-control font-medium text-foreground shadow-lg outline-none'>
                         <Menu.RadioGroup
                             value={value}
                             onValueChange={onValueChange}

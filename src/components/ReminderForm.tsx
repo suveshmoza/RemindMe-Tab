@@ -96,7 +96,7 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
                 </p>
             )}
 
-            <fieldset className='timing'>
+            <fieldset>
                 <legend className='sr-only'>When should we remind you?</legend>
                 <div className='mode-switch'>
                     <button

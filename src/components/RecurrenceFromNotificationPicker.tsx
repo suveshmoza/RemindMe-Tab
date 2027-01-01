@@ -78,7 +78,7 @@ export function RecurrenceFromNotificationPicker({
                                 placeholder='Value'
                                 value={customValue}
                                 onChange={(e) => setCustomValue(e.target.value)}
-                                className='flex-1 h-9 min-w-0 rounded-md border border-input text-sm shadow-none'
+                                className='flex-1 min-w-0'
                             />
                             <div className='flex-1'>
                                 <OptionMenu

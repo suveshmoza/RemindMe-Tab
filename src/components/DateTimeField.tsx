@@ -47,7 +47,7 @@ export function DateTimeField({ value, onChange, className }: Props) {
                 {format(new Date(value), 'MMM d, yyyy · HH:mm')}
                 <CalendarDays size={16} aria-hidden />
             </DialogTrigger>
-            <DialogContent className='gap-3 rounded-2xl p-4'>
+            <DialogContent compact>
                 <DialogTitle>Date and time</DialogTitle>
                 <DayPicker
                     mode='single'
@@ -70,7 +70,7 @@ export function DateTimeField({ value, onChange, className }: Props) {
                         weekday: 'h-7 text-xs font-medium text-muted-foreground',
                         day_button:
                             'mx-auto grid size-8 place-items-center rounded-full enabled:hover:bg-accent enabled:hover:text-primary disabled:opacity-30',
-                        selected: '[&>button]:bg-primary [&>button]:text-white',
+                        selected: '[&>button]:bg-primary [&>button]:text-primary-foreground',
                         today: 'font-bold text-primary',
                     }}
                 />

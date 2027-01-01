@@ -86,7 +86,7 @@ export const ReminderItem = memo(function ReminderItem({
     const scheduledAt = useMemo(() => format(triggerTime, 'MMM d, h:mm a'), [triggerTime]);
 
     return (
-        <article className='rounded-[18px] border border-border bg-white p-3.5 text-foreground shadow-[0_3px_12px_rgba(16,32,60,0.07)]'>
+        <article className='rounded-lg border border-border bg-card p-3.5 text-foreground shadow-reminder'>
             <ReminderItemHeader
                 title={reminder.title}
                 url={reminder.url}
@@ -105,7 +105,7 @@ export const ReminderItem = memo(function ReminderItem({
                     <div className='mt-3 flex items-center justify-between gap-2'>
                         <div className='min-w-0'>
                             <div
-                                className={`flex items-center gap-1.5 text-[13px] font-bold ${isPast ? 'text-destructive' : 'text-primary'}`}
+                                className={`flex items-center gap-1.5 text-control font-bold ${isPast ? 'text-destructive' : 'text-primary'}`}
                             >
                                 <Clock className='size-3.5 shrink-0' aria-hidden='true' />
                                 {isPast ? 'Overdue by' : 'Due in'} {timeDisplay}
@@ -120,9 +120,8 @@ export const ReminderItem = memo(function ReminderItem({
                         <div className='flex shrink-0 items-center gap-1'>
                             <Button
                                 size='icon-sm'
-                                variant='ghost'
+                                variant='edit'
                                 onClick={handleEdit}
-                                className='cursor-pointer text-muted-foreground hover:text-primary hover:shadow-none focus-visible:ring-primary'
                                 aria-label='Edit reminder'
                                 title='Edit reminder'
                             >
@@ -130,9 +129,8 @@ export const ReminderItem = memo(function ReminderItem({
                             </Button>
                             <Button
                                 size='icon-sm'
-                                variant='ghost'
+                                variant='delete'
                                 onClick={handleDelete}
-                                className='cursor-pointer text-muted-foreground hover:bg-red-50 hover:text-destructive hover:shadow-none focus-visible:ring-primary'
                                 aria-label='Delete reminder'
                                 title='Delete reminder'
                             >
@@ -140,15 +138,11 @@ export const ReminderItem = memo(function ReminderItem({
                             </Button>
                         </div>
                     </div>
-                    <Progress
-                        value={progress}
-                        aria-label='Time elapsed'
-                        className='mt-2.5 h-1 bg-accent'
-                    />
+                    <Progress value={progress} aria-label='Time elapsed' className='mt-2.5' />
                     {(isSnoozed || reminder.recurrence) && (
-                        <div className='mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold'>
+                        <div className='mt-2.5 flex flex-wrap items-center gap-1.5 text-caption font-semibold'>
                             {isSnoozed && (
-                                <span className='rounded-full bg-amber-50 px-2 py-1 text-amber-900'>
+                                <span className='rounded-full bg-snoozed px-2 py-1 text-snoozed-foreground'>
                                     Snoozed
                                 </span>
                             )}

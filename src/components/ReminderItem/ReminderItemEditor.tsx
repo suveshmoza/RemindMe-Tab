@@ -23,7 +23,7 @@ export const ReminderItemEditor = memo(function ReminderItemEditor({
     const now = formatLocalDateTime(Date.now());
     return (
         <form
-            className='editor mt-3 space-y-3 border-t border-border pt-3'
+            className='mt-3 space-y-3 border-t border-border pt-3'
             onSubmit={(event) => {
                 event.preventDefault();
                 onSave(

@@ -35,7 +35,7 @@ export function RecurrenceFields({ initial, minDate }: RecurrenceFieldsProps) {
     const [end, setEnd] = useState<RecurrenceEndCondition>(initial?.endCondition ?? 'forever');
 
     return (
-        <div className='repeat-options'>
+        <div>
             <div className='form-row'>
                 <label htmlFor={id + '-repeat'}>
                     <Repeat2 size={17} /> Repeat

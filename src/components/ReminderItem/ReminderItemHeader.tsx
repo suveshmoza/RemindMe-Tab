@@ -21,7 +21,7 @@ export const ReminderItemHeader = memo(function ReminderItemHeader({
             <SiteIcon src={iconUrl} />
             <div className='min-w-0 flex-1'>
                 <h4
-                    className='truncate text-[15px] font-bold leading-5 tracking-tight'
+                    className='truncate text-title font-bold leading-5 tracking-tight'
                     title={title}
                 >
                     {title}
@@ -34,7 +34,7 @@ export const ReminderItemHeader = memo(function ReminderItemHeader({
                 href={url}
                 target='_blank'
                 rel='noreferrer'
-                className='inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-accent px-3 text-xs font-bold text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+                className='inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-accent px-3 text-xs font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
                 title={url}
             >
                 Visit

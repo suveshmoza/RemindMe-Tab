@@ -1,7 +1,66 @@
 @import 'tailwindcss';
 @custom-variant dark (&:is(.dark *));
 
-@theme {
+@theme static {
+    --text-caption: 0.6875rem;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-xs--line-height: 1rem;
+    --text-sm--line-height: 1.25rem;
+    --text-lg--line-height: 1.75rem;
+    --text-emphasis: 1.18em;
+    --leading-body: 1.4;
+    --leading-headline: 1.1;
+    --tracking-tight: -0.025em;
+    --tracking-body: -0.015em;
+    --tracking-brand: -0.055em;
+    --tracking-headline: -0.066em;
+    --tracking-emphasis: -0.035em;
+    --tracking-action: -0.02em;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-brand: 750;
+    --text-control: 0.8125rem;
+    --text-title: 0.9375rem;
+    --text-headline: 2.375rem;
+    --text-headline-compact: 2rem;
+    --text-headline-small: 1.75rem;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --duration-control: 300ms;
+    --duration-dialog: 200ms;
+    --duration-toast-enter: 250ms;
+    --duration-toast-exit: 150ms;
+    --z-index-dialog: 50;
+    --z-index-menu: 60;
+
+    --color-sky-glow: #ffffff87;
+    --color-sky-haze: #f4fbff86;
+    --color-sky-mist: #fff2;
+    --color-sky: #c3e7ff;
+    --color-action-start: #337bff;
+    --color-action-end: #1954ec;
+    --color-snoozed: #fffbeb;
+    --color-snoozed-foreground: #78350f;
+    --color-overlay: #000;
+    --radius-2xl: 16px;
+    --radius-panel: 24px;
+    --radius-pill: 9999px;
+    --shadow-switch: 0 2px 6px #3354800a;
+    --shadow-composer: 0 0 0 5px #ffffff54, 0 10px 32px #163d701a;
+    --shadow-segment: 0 2px 5px #18385914, 0 1px 2px #18385908;
+    --shadow-preset: 0 2px 4px #2159df24;
+    --shadow-action: 0 5px 12px #134bd32b, 0 2px 3px #194db61c, inset 0 1px 2px #ffffff80;
+    --shadow-empty: 0 8px 20px #163d7017;
+    --shadow-xs: 0 1px 2px rgb(16 32 60 / 5%);
+    --shadow-sm: 0 1px 3px rgb(16 32 60 / 10%);
+    --shadow-md: 0 4px 6px -1px rgb(16 32 60 / 10%), 0 2px 4px -2px rgb(16 32 60 / 10%);
+    --shadow-lg: 0 10px 15px -3px rgb(16 32 60 / 10%), 0 4px 6px -4px rgb(16 32 60 / 10%);
+    --shadow-reminder: 0 3px 12px rgb(16 32 60 / 7%);
     --font-sans: 'DM Sans', system-ui, sans-serif;
     --font-serif: 'Instrument Serif', Georgia, serif;
     --color-background: #fff;
@@ -21,6 +80,8 @@
     --color-border: #dce5ef;
     --color-input: #d1ddea;
     --color-ring: #1755de;
+    --radius-icon: 3px;
+    --radius-control: 14px;
     --radius-sm: 8px;
     --radius-md: 10px;
     --radius-lg: 18px;
@@ -34,8 +95,7 @@
     body {
         @apply text-foreground font-sans;
     }
-    button:enabled,
-    select:enabled {
+    button:enabled {
         cursor: pointer;
     }
 }
