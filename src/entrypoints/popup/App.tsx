@@ -29,7 +29,7 @@ function App() {
         makeRecurring,
         loadReminders,
     } = useReminders();
-    const { toasts, showError, showSuccess, removeToast } = useToast();
+    const { showError, showSuccess } = useToast();
 
     const loading = tabLoading || showList === null;
 
@@ -188,7 +188,7 @@ function App() {
                 onCancel={handleRecurrenceCancel}
             />
 
-            <ToastContainer toasts={toasts} onRemove={removeToast} />
+            <ToastContainer />
         </div>
     );
 }

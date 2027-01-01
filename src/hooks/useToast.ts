@@ -1,22 +1,17 @@
-import { useCallback, useState } from 'react';
-
-interface Toast {
-    id: string;
-    message: string;
-    type?: 'error' | 'success' | 'info';
-}
+import { Toast } from '@base-ui/react/toast';
+import { useCallback } from 'react';
 
 export function useToast() {
-    const [toasts, setToasts] = useState<Toast[]>([]);
+    const { add, close } = Toast.useToastManager();
 
-    const showToast = useCallback((message: string, type: Toast['type'] = 'error') => {
-        const id = `${Date.now()}-${Math.random()}`;
-        setToasts([{ id, message, type }]);
-    }, []);
-
-    const removeToast = useCallback((id: string) => {
-        setToasts((prev) => prev.filter((toast) => toast.id !== id));
-    }, []);
+    const showToast = useCallback(
+        (title: string, type: 'error' | 'success' | 'info') => {
+            // The popup has space for one notification at a time.
+            close();
+            add({ title, type, timeout: type === 'success' ? 2400 : 5000 });
+        },
+        [add, close]
+    );
 
     const showError = useCallback((message: string) => showToast(message, 'error'), [showToast]);
     const showSuccess = useCallback(
@@ -25,12 +20,5 @@ export function useToast() {
     );
     const showInfo = useCallback((message: string) => showToast(message, 'info'), [showToast]);
 
-    return {
-        toasts,
-        showToast,
-        showError,
-        showSuccess,
-        showInfo,
-        removeToast,
-    };
+    return { showError, showSuccess, showInfo };
 }
