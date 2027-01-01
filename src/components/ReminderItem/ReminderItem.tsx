@@ -25,19 +25,11 @@ export const ReminderItem = memo(function ReminderItem({
     const [isEditing, setIsEditing] = useState(false);
     const [progress, setProgress] = useState(0);
     const [currentTime, setCurrentTime] = useState(Date.now());
-    const [date, setDate] = useState('');
-    const [time, setTime] = useState('');
 
     // Memoize computed values
     const triggerTime = useMemo(() => getTriggerTime(reminder), [reminder]);
     const isPast = useMemo(() => triggerTime < currentTime, [triggerTime, currentTime]);
     const isSnoozed = useMemo(() => !!reminder.snoozedUntil, [reminder.snoozedUntil]);
-
-    // Initialize date and time inputs from trigger time
-    useEffect(() => {
-        setDate(format(new Date(triggerTime), 'yyyy-MM-dd'));
-        setTime(format(new Date(triggerTime), 'HH:mm'));
-    }, [triggerTime]);
 
     // Calculate progress percentage (0-100)
     useEffect(() => {
@@ -65,10 +57,7 @@ export const ReminderItem = memo(function ReminderItem({
 
     // Memoize event handlers
     const handleSave = useCallback(
-        (recurrence?: RecurrenceRule) => {
-            const dateTime = new Date(`${date}T${time}`);
-            const newTriggerTime = dateTime.getTime();
-
+        (newTriggerTime: number, recurrence?: RecurrenceRule) => {
             if (!isValidFutureTime(newTriggerTime)) {
                 const errorMessage = 'Please select a future date and time';
                 if (onError) {
@@ -85,14 +74,10 @@ export const ReminderItem = memo(function ReminderItem({
             });
             setIsEditing(false);
         },
-        [date, time, reminder.id, onEdit, onError]
+        [reminder.id, onEdit, onError]
     );
 
-    const handleCancel = useCallback(() => {
-        setDate(format(new Date(triggerTime), 'yyyy-MM-dd'));
-        setTime(format(new Date(triggerTime), 'HH:mm'));
-        setIsEditing(false);
-    }, [triggerTime]);
+    const handleCancel = useCallback(() => setIsEditing(false), []);
 
     const handleEdit = useCallback(() => setIsEditing(true), []);
     const handleDelete = useCallback(() => onDelete(reminder.id), [reminder.id, onDelete]);
@@ -109,11 +94,9 @@ export const ReminderItem = memo(function ReminderItem({
             />
             {isEditing ? (
                 <ReminderItemEditor
-                    date={date}
-                    time={time}
+                    key={triggerTime}
+                    triggerTime={triggerTime}
                     recurrence={reminder.recurrence}
-                    onDateChange={setDate}
-                    onTimeChange={setTime}
                     onSave={handleSave}
                     onCancel={handleCancel}
                 />

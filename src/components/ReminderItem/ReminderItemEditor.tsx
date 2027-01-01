@@ -1,62 +1,48 @@
-import { memo } from 'react';
-import { format } from 'date-fns';
+import { memo, useState } from 'react';
+import { formatLocalDateTime } from '@/utils/reminder-helpers';
 import { Check, X } from 'lucide-react';
 import type { RecurrenceRule } from '@/types/reminder';
 import { Button } from '../ui/button';
 import { RecurrenceFields, readRecurrence } from '../RecurrenceFields';
 
 interface ReminderItemEditorProps {
-    date: string;
-    time: string;
+    triggerTime: number;
     recurrence?: RecurrenceRule;
-    onDateChange: (date: string) => void;
-    onTimeChange: (time: string) => void;
-    onSave: (recurrence?: RecurrenceRule) => void;
+    onSave: (triggerTime: number, recurrence?: RecurrenceRule) => void;
     onCancel: () => void;
 }
 
 export const ReminderItemEditor = memo(function ReminderItemEditor({
-    date,
-    time,
+    triggerTime,
     recurrence,
-    onDateChange,
-    onTimeChange,
     onSave,
     onCancel,
 }: ReminderItemEditorProps) {
-    const today = format(new Date(), 'yyyy-MM-dd');
+    const [dateTime, setDateTime] = useState(() => formatLocalDateTime(triggerTime));
+    const now = formatLocalDateTime(Date.now());
     return (
         <form
             className='editor mt-3 space-y-3 border-t border-border pt-3'
             onSubmit={(event) => {
                 event.preventDefault();
-                onSave(readRecurrence(event.currentTarget, recurrence?.occurrenceCount));
+                onSave(
+                    new Date(dateTime).getTime(),
+                    readRecurrence(event.currentTarget, recurrence?.occurrenceCount)
+                );
             }}
         >
-            <div className='grid grid-cols-2 gap-2'>
-                <label className='text-xs font-semibold'>
-                    Date
-                    <input
-                        type='date'
-                        value={date}
-                        onChange={(e) => onDateChange(e.target.value)}
-                        min={today}
-                        className='mt-1.5'
-                        required
-                    />
-                </label>
-                <label className='text-xs font-semibold'>
-                    Time
-                    <input
-                        type='time'
-                        value={time}
-                        onChange={(e) => onTimeChange(e.target.value)}
-                        className='mt-1.5'
-                        required
-                    />
-                </label>
-            </div>
-            <RecurrenceFields initial={recurrence} minDate={date || today} />
+            <label className='block text-xs font-semibold'>
+                Date and time
+                <input
+                    type='datetime-local'
+                    value={dateTime}
+                    onChange={(e) => setDateTime(e.target.value)}
+                    min={now}
+                    className='mt-1.5'
+                    required
+                />
+            </label>
+            <RecurrenceFields initial={recurrence} minDate={(dateTime || now).slice(0, 10)} />
             <div className='grid grid-cols-2 gap-2'>
                 <Button type='button' variant='outline' onClick={onCancel}>
                     <X aria-hidden /> Cancel

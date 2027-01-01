@@ -6,7 +6,7 @@ import type { ReminderFormData } from '@/types/reminder-form-data';
 import { RecurrenceFields, readRecurrence } from '@/components/RecurrenceFields';
 import type { TabInfo } from '@/types/tab';
 import { DEFAULT_REMINDER_DELAY_MS } from '@/constants';
-import { isValidFutureTime } from '@/utils/reminder-helpers';
+import { formatLocalDateTime, isValidFutureTime } from '@/utils/reminder-helpers';
 import { OptionMenu } from '@/components/ui/option-menu';
 import { SiteIcon } from '@/components/SiteIcon';
 import { siteDetails } from '@/utils/site';
@@ -29,9 +29,9 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
     const [mode, setMode] = useState<TimeMode>('duration');
     const [duration, setDuration] = useState('');
     const [unit, setUnit] = useState<DurationUnit>('minutes');
-    const [initialTime] = useState(() => new Date(Date.now() + DEFAULT_REMINDER_DELAY_MS));
-    const [date, setDate] = useState(() => format(initialTime, 'yyyy-MM-dd'));
-    const [time, setTime] = useState(() => format(initialTime, 'HH:mm'));
+    const [dateTime, setDateTime] = useState(() =>
+        formatLocalDateTime(Date.now() + DEFAULT_REMINDER_DELAY_MS)
+    );
 
     const [saving, setSaving] = useState(false);
     const [expired, setExpired] = useState(false);
@@ -40,7 +40,7 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
     const amount = Number(duration);
     const invalidAmount = mode === 'duration' && (!Number.isInteger(amount) || amount < 1);
     const delay = amount * minutesPerUnit[unit];
-    const scheduled = new Date(date + 'T' + time).getTime();
+    const scheduled = new Date(dateTime).getTime();
     const invalidTime = mode === 'specific' && (!isValidFutureTime(scheduled) || expired);
     const firstTime = mode === 'duration' ? Date.now() + delay * 60000 : scheduled;
     const invalidDelay = mode === 'duration' && !isValid(firstTime);
@@ -115,7 +115,7 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
                 </div>
                 {mode === 'duration' ? (
                     <>
-                        <div className='pair duration-fields'>
+                        <div className='duration-fields'>
                             <input
                                 type='number'
                                 min='1'
@@ -155,29 +155,18 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
                         </div>
                     </>
                 ) : (
-                    <div className='pair'>
-                        <input
-                            aria-label='Date'
-                            type='date'
-                            min={today}
-                            value={date}
-                            onChange={(e) => {
-                                setDate(e.target.value);
-                                setExpired(false);
-                            }}
-                            required
-                        />
-                        <input
-                            aria-label='Time'
-                            type='time'
-                            value={time}
-                            onChange={(e) => {
-                                setTime(e.target.value);
-                                setExpired(false);
-                            }}
-                            required
-                        />
-                    </div>
+                    <input
+                        aria-label='Date and time'
+                        type='datetime-local'
+                        className='mt-3'
+                        min={formatLocalDateTime(Date.now())}
+                        value={dateTime}
+                        onChange={(e) => {
+                            setDateTime(e.target.value);
+                            setExpired(false);
+                        }}
+                        required
+                    />
                 )}
                 {invalidDelay && (
                     <p className='validation' role='alert'>

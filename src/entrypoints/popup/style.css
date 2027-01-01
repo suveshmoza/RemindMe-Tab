@@ -143,7 +143,7 @@ body {
 }
 .mode-switch,
 .presets,
-.pair {
+.duration-fields {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
@@ -218,9 +218,6 @@ form .option-menu:hover,
 form input:hover {
     border-color: #8cb5ff;
 }
-.pair {
-    margin-top: 11px;
-}
 form input {
     width: 100%;
     padding: 0 9px;
@@ -294,7 +291,7 @@ form input {
         padding-block: 7px;
     }
     .presets,
-    .pair {
+    .duration-fields {
         margin-top: 7px;
     }
     .form-row + .form-row {
