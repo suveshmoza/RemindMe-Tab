@@ -12,7 +12,7 @@ export function ToastContainer() {
     const { toasts } = Toast.useToastManager();
 
     return (
-        <Toast.Viewport className='flex shrink-0 flex-col items-center'>
+        <Toast.Viewport className='grid shrink-0 items-end justify-items-center'>
             {toasts.map((toast) => {
                 const { icon: Icon, color } =
                     tones[toast.type === 'success' || toast.type === 'info' ? toast.type : 'error'];
@@ -21,7 +21,10 @@ export function ToastContainer() {
                         key={toast.id}
                         toast={toast}
                         className={cn(
-                            'mx-4 mb-3 flex items-center gap-2 rounded-2xl bg-white py-1.5 pl-3 pr-1.5 text-[13px] font-semibold shadow-md data-ending-style:hidden',
+                            'col-start-1 row-start-1 mx-4 mb-3 flex items-center gap-2 rounded-2xl bg-white py-1.5 pl-3 pr-1.5 text-[13px] font-semibold shadow-md',
+                            'transition-[opacity,translate] duration-250 ease-out motion-reduce:transition-none',
+                            'data-starting-style:translate-y-3 data-starting-style:opacity-0',
+                            'data-ending-style:pointer-events-none data-ending-style:translate-y-3 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-in',
                             color
                         )}
                     >
