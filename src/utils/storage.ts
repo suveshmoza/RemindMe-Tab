@@ -20,8 +20,9 @@ export async function addReminder(reminder: Reminder): Promise<void> {
 export async function updateReminder(id: string, updates: Partial<Reminder>): Promise<void> {
     const reminders = await getReminders();
     const index = reminders.findIndex((r) => r.id === id);
-    if (index !== -1) {
-        reminders[index] = { ...reminders[index], ...updates };
+    const existing = reminders[index];
+    if (existing) {
+        reminders[index] = { ...existing, ...updates };
         await saveReminders(reminders);
     }
 }

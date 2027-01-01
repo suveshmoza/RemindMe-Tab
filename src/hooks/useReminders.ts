@@ -1,5 +1,5 @@
 import type { MessageResponse } from '@/types/messages';
-import type { Reminder } from '@/types/reminder';
+import type { Reminder, ReminderSchedule } from '@/types/reminder';
 import type { ReminderFormData } from '@/types/reminder-form-data';
 import { filterActiveReminders } from '@/utils/reminder-helpers';
 import { useCallback, useEffect, useState } from 'react';
@@ -10,7 +10,7 @@ interface UseRemindersReturn {
     loading: boolean;
     error: Error | null;
     createReminder: (data: ReminderFormData) => Promise<void>;
-    updateReminder: (id: string, updates: Partial<Reminder>) => Promise<void>;
+    updateReminder: (id: string, updates: ReminderSchedule) => Promise<void>;
     deleteReminder: (id: string) => Promise<void>;
     makeRecurring: (id: string, intervalMinutes: number) => Promise<void>;
     loadReminders: () => Promise<void>;
@@ -50,6 +50,7 @@ export function useReminders(): UseRemindersReturn {
                     tabId: data.tabId,
                     url: data.url,
                     title: data.title,
+                    ...(data.faviconData && { faviconData: data.faviconData }),
                     triggerTime: data.triggerTime,
                     createdAt: Date.now(),
                     ...(data.recurrence ? { recurrence: data.recurrence } : {}),
@@ -76,7 +77,7 @@ export function useReminders(): UseRemindersReturn {
     );
 
     const updateReminder = useCallback(
-        async (id: string, updates: Partial<Reminder>) => {
+        async (id: string, updates: ReminderSchedule) => {
             try {
                 setError(null);
                 const response = (await browser.runtime.sendMessage({

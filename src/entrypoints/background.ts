@@ -8,7 +8,7 @@ import {
 import { createNotification, requestNotificationPermission } from '@/utils/notification';
 import { getNextTriggerTime, shouldRecur } from '@/utils/recurrence';
 import { PENDING_RECURRENCE_STORAGE_KEY } from '@/constants';
-import type { Reminder } from '@/types/reminder';
+import type { Reminder, ReminderSchedule } from '@/types/reminder';
 import type { MessageType, MessageResponse } from '@/types/messages';
 import { browser } from 'wxt/browser';
 
@@ -288,15 +288,18 @@ export default defineBackground(() => {
         }
     }
 
-    async function handleUpdateReminder(id: string, updates: Partial<Reminder>): Promise<void> {
-        await updateReminder(id, updates);
+    async function handleUpdateReminder(id: string, updates: ReminderSchedule): Promise<void> {
+        // Chrome omits undefined message fields. Saving a schedule replaces both
+        // the prior repeat rule and any outstanding snooze, even for a one-time alert.
+        await updateReminder(id, {
+            triggerTime: updates.triggerTime,
+            recurrence: updates.recurrence,
+            snoozedUntil: undefined,
+        });
 
-        // Reschedule alarm if triggerTime changed
-        if (updates.triggerTime) {
-            const alarmName = `reminder-${id}`;
-            browser.alarms.clear(alarmName);
-            browser.alarms.create(alarmName, { when: updates.triggerTime });
-        }
+        const alarmName = `reminder-${id}`;
+        await browser.alarms.clear(alarmName);
+        await browser.alarms.create(alarmName, { when: updates.triggerTime });
     }
 
     async function handleDeleteReminder(id: string): Promise<void> {

@@ -1,4 +1,5 @@
 import type { TabInfo } from '@/types/tab';
+import { localFaviconData } from '@/utils/site';
 import { useEffect, useState } from 'react';
 import { browser } from 'wxt/browser';
 
@@ -19,6 +20,9 @@ export function useCurrentTab() {
                         id: tab.id,
                         title: tab.title,
                         url: tab.url,
+                        faviconData: import.meta.env.FIREFOX
+                            ? localFaviconData(tab.favIconUrl)
+                            : undefined,
                     });
                 }
             } catch (err) {

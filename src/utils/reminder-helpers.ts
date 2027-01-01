@@ -1,4 +1,9 @@
+import { format } from 'date-fns';
 import type { Reminder } from '@/types/reminder';
+
+export function formatLocalDateTime(timestamp: number) {
+    return format(timestamp, "yyyy-MM-dd'T'HH:mm");
+}
 
 /**
  * Filters out past reminders that aren't snoozed

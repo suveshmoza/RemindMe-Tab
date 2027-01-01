@@ -1,8 +1,9 @@
+import { Field } from '@base-ui/react/field';
 import { useCallback, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { NativeSelect } from '@/components/ui/native-select';
+import { OptionMenu } from '@/components/ui/option-menu';
 import {
     Dialog,
     DialogContent,
@@ -48,8 +49,10 @@ export function RecurrenceFromNotificationPicker({
         >
             <DialogContent showCloseButton={false}>
                 <DialogHeader>
-                    <DialogTitle>Set Recurring Reminder</DialogTitle>
-                    <DialogDescription>Choose how often to repeat this reminder</DialogDescription>
+                    <DialogTitle>Repeat reminder</DialogTitle>
+                    <DialogDescription>
+                        Choose how often to get a reminder for this tab.
+                    </DialogDescription>
                 </DialogHeader>
 
                 <div className='space-y-4'>
@@ -66,8 +69,8 @@ export function RecurrenceFromNotificationPicker({
                         ))}
                     </div>
 
-                    <div className='space-y-2'>
-                        <Label className='text-sm font-medium'>Custom interval</Label>
+                    <Field.Root className='space-y-2'>
+                        <Label>Custom interval</Label>
                         <div className='flex gap-2'>
                             <Input
                                 type='number'
@@ -75,25 +78,21 @@ export function RecurrenceFromNotificationPicker({
                                 placeholder='Value'
                                 value={customValue}
                                 onChange={(e) => setCustomValue(e.target.value)}
-                                className='flex-1'
+                                className='flex-1 min-w-0'
                             />
                             <div className='flex-1'>
-                                <NativeSelect
-                                    className='w-full'
+                                <OptionMenu
+                                    label='Interval unit'
                                     value={customUnit}
-                                    onChange={(e) =>
-                                        setCustomUnit(e.target.value as 'minutes' | 'hours')
-                                    }
-                                >
-                                    <option value='minutes'>Minutes</option>
-                                    <option value='hours'>Hours</option>
-                                </NativeSelect>
+                                    onValueChange={setCustomUnit}
+                                    options={{ minutes: 'Minutes', hours: 'Hours' }}
+                                />
                             </div>
                         </div>
                         <Button className='w-full' onClick={handleCustomSubmit}>
-                            Set Custom Interval
+                            Set interval
                         </Button>
-                    </div>
+                    </Field.Root>
 
                     <Button variant='outline' className='w-full' onClick={onCancel}>
                         Cancel

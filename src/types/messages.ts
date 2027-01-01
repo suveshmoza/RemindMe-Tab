@@ -1,8 +1,8 @@
-import type { Reminder } from './reminder';
+import type { Reminder, ReminderSchedule } from './reminder';
 
 export type MessageType =
     | { type: 'createReminder'; reminder: Reminder }
-    | { type: 'updateReminder'; id: string; updates: Partial<Reminder> }
+    | { type: 'updateReminder'; id: string; updates: ReminderSchedule }
     | { type: 'deleteReminder'; id: string }
     | { type: 'getReminders' }
     | { type: 'snoozeReminder'; id: string; minutes: number }
