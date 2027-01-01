@@ -97,6 +97,9 @@ body {
     color: var(--color-primary);
     letter-spacing: -0.035em;
 }
+.content:has(.duration-fields) .headline {
+    margin: 10px 0 20px;
+}
 .composer {
     background: #fffffffa;
     border-radius: 24px;
@@ -106,7 +109,7 @@ body {
         0 10px 32px #163d701a;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 17px;
+    gap: 15px;
 }
 .current-tab {
     gap: 11px;
@@ -173,9 +176,33 @@ body {
 .presets {
     grid-template-columns: repeat(4, 1fr);
     gap: 6px;
-    margin-top: 11px;
+    margin-top: 10px;
 }
-.presets button,
+.presets button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 2px;
+    height: 29px;
+    white-space: nowrap;
+    border-radius: 30px;
+    color: #2055b5;
+    background: #eff5ff;
+    font-size: 12px;
+    font-weight: 620;
+    border: 1px solid #dce9ff;
+}
+.presets button:hover {
+    background: #e3eeff;
+    border-color: #98baff;
+}
+.presets button[aria-pressed='true'] {
+    background: #205ef3;
+    border-color: #205ef3;
+    color: white;
+    box-shadow: 0 2px 4px #2159df24;
+}
 form input,
 form select {
     height: 38px;
@@ -187,15 +214,9 @@ form select {
     background: white;
     box-shadow: none;
 }
-.presets button:hover,
 form select:hover,
 form input:hover {
     border-color: #8cb5ff;
-}
-.presets button[aria-pressed='true'] {
-    background: var(--color-accent);
-    border-color: #5789fc;
-    color: var(--color-primary);
 }
 .pair {
     margin-top: 11px;
@@ -206,6 +227,21 @@ form input {
 }
 form select {
     padding-block: 0;
+}
+.duration-fields {
+    grid-template-columns: 1fr 1.35fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+.duration-fields input,
+.duration-fields select {
+    font-size: 14px;
+    height: 41px;
+    padding-left: 13px;
+}
+.duration-fields input::placeholder {
+    font-weight: 450;
+    color: #7788a3;
 }
 .form-row {
     display: flex;
@@ -269,7 +305,6 @@ form select {
     }
     input,
     select,
-    .presets button,
     .form-row {
         height: 34px;
         min-height: 34px;

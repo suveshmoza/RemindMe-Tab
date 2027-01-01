@@ -1,5 +1,5 @@
 import { format, isValid } from 'date-fns';
-import { Bell, CalendarDays, Clock3 } from 'lucide-react';
+import { Bell, CalendarDays, Check, Clock3 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import type { TimeMode, DurationUnit } from '@/types/reminder-form';
 import type { ReminderFormData } from '@/types/reminder-form-data';
@@ -17,17 +17,16 @@ interface ReminderFormProps {
 }
 
 const presets = [
-    { label: '30 min', minutes: 30 },
-    { label: '2 hours', minutes: 120 },
-    { label: '1 day', minutes: 1440 },
-    { label: 'Custom', minutes: null },
-];
+    { label: '5 min', amount: '5', unit: 'minutes' },
+    { label: '30 min', amount: '30', unit: 'minutes' },
+    { label: '2 hours', amount: '2', unit: 'hours' },
+    { label: '1 day', amount: '1', unit: 'days' },
+] as const;
 const minutesPerUnit = { minutes: 1, hours: 60, days: 1440 };
 
 export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
     const site = currentTab && siteDetails(currentTab.url, currentTab.faviconData);
     const [mode, setMode] = useState<TimeMode>('duration');
-    const [preset, setPreset] = useState<number | null>(30);
     const [duration, setDuration] = useState('');
     const [unit, setUnit] = useState<DurationUnit>('minutes');
     const [initialTime] = useState(() => new Date(Date.now() + DEFAULT_REMINDER_DELAY_MS));
@@ -38,7 +37,9 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
     const [expired, setExpired] = useState(false);
 
     const today = format(new Date(), 'yyyy-MM-dd');
-    const delay = preset ?? Number(duration) * minutesPerUnit[unit];
+    const amount = Number(duration);
+    const invalidAmount = mode === 'duration' && (!Number.isInteger(amount) || amount < 1);
+    const delay = amount * minutesPerUnit[unit];
     const scheduled = new Date(date + 'T' + time).getTime();
     const invalidTime = mode === 'specific' && (!isValidFutureTime(scheduled) || expired);
     const firstTime = mode === 'duration' ? Date.now() + delay * 60000 : scheduled;
@@ -50,7 +51,7 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        if (!currentTab || saving || invalidDelay) return;
+        if (!currentTab || saving || invalidAmount || invalidDelay) return;
 
         const triggerTime = mode === 'duration' ? Date.now() + delay * 60000 : scheduled;
         if (!isValidFutureTime(triggerTime)) {
@@ -114,40 +115,47 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
                 </div>
                 {mode === 'duration' ? (
                     <>
-                        <div className='presets'>
-                            {presets.map(({ label, minutes }) => (
-                                <button
-                                    type='button'
-                                    key={label}
-                                    aria-pressed={preset === minutes}
-                                    onClick={() => setPreset(minutes)}
-                                >
-                                    {label}
-                                </button>
-                            ))}
+                        <div className='pair duration-fields'>
+                            <input
+                                type='number'
+                                min='1'
+                                placeholder='e.g. 15'
+                                aria-label='Duration'
+                                value={duration}
+                                onChange={(e) => setDuration(e.target.value)}
+                                required
+                            />
+                            <NativeSelect
+                                value={unit}
+                                aria-label='Duration unit'
+                                onChange={(e) => setUnit(e.target.value as DurationUnit)}
+                            >
+                                <option value='minutes'>Minutes</option>
+                                <option value='hours'>Hours</option>
+                                <option value='days'>Days</option>
+                            </NativeSelect>
                         </div>
-                        {preset === null && (
-                            <div className='pair'>
-                                <input
-                                    type='number'
-                                    min='1'
-                                    placeholder='e.g. 15'
-                                    aria-label='Duration'
-                                    value={duration}
-                                    onChange={(e) => setDuration(e.target.value)}
-                                    required
-                                />
-                                <NativeSelect
-                                    value={unit}
-                                    aria-label='Duration unit'
-                                    onChange={(e) => setUnit(e.target.value as DurationUnit)}
-                                >
-                                    <option value='minutes'>Minutes</option>
-                                    <option value='hours'>Hours</option>
-                                    <option value='days'>Days</option>
-                                </NativeSelect>
-                            </div>
-                        )}
+                        <div className='presets' role='group' aria-label='Quick reminders'>
+                            {presets.map((preset) => {
+                                const active = duration === preset.amount && unit === preset.unit;
+                                return (
+                                    <button
+                                        key={preset.label}
+                                        type='button'
+                                        aria-pressed={active}
+                                        onClick={() => {
+                                            setDuration(preset.amount);
+                                            setUnit(preset.unit);
+                                        }}
+                                    >
+                                        {active && (
+                                            <Check aria-hidden size={14} strokeWidth={2.5} />
+                                        )}
+                                        {preset.label}
+                                    </button>
+                                );
+                            })}
+                        </div>
                     </>
                 ) : (
                     <div className='pair'>
@@ -191,7 +199,7 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
             <button
                 type='submit'
                 className='primary-action'
-                disabled={!currentTab || invalidTime || invalidDelay || saving}
+                disabled={!currentTab || invalidAmount || invalidTime || invalidDelay || saving}
             >
                 <Bell size={18} /> {saving ? 'Saving…' : 'Set reminder'}
             </button>
