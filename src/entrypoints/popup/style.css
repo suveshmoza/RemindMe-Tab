@@ -1,12 +1,13 @@
 @font-face {
     font-family: 'DM Sans';
     src: url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
-    font-weight: 100 1000;
+    font-weight: 400 750;
     font-display: swap;
 }
 @font-face {
+    /* Subset for the three headline endings: later., reminders. and clear. */
     font-family: 'Instrument Serif';
-    src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+    src: url('/fonts/instrument-serif-headlines.woff2') format('woff2');
     font-style: italic;
     font-weight: 400;
     font-display: swap;
@@ -27,7 +28,7 @@ body {
     background:
         radial-gradient(ellipse 80% 48% at 50% 28%, var(--color-sky-glow), transparent),
         linear-gradient(var(--color-sky-haze), var(--color-sky-mist) 55%, transparent 80%),
-        url('/meadow.webp') center bottom / 126% 100% no-repeat;
+        url('/meadow.avif') center bottom / 100% 100% no-repeat;
 }
 .masthead,
 .masthead h1,
