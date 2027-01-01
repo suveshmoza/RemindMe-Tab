@@ -160,7 +160,6 @@ export const ReminderItem = memo(function ReminderItem({
                     <Progress
                         value={progress}
                         aria-label='Time elapsed'
-                        aria-valuenow={Math.round(progress)}
                         className='mt-2.5 h-1 bg-accent'
                     />
                     {(isSnoozed || reminder.recurrence) && (

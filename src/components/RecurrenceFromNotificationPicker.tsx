@@ -1,3 +1,4 @@
+import { Field } from '@base-ui/react/field';
 import { useCallback, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -68,14 +69,11 @@ export function RecurrenceFromNotificationPicker({
                         ))}
                     </div>
 
-                    <div className='space-y-2'>
-                        <Label className='text-sm font-medium' htmlFor='custom-interval'>
-                            Custom interval
-                        </Label>
+                    <Field.Root className='space-y-2'>
+                        <Label>Custom interval</Label>
                         <div className='flex gap-2'>
                             <Input
                                 type='number'
-                                id='custom-interval'
                                 min='1'
                                 placeholder='Value'
                                 value={customValue}
@@ -99,7 +97,7 @@ export function RecurrenceFromNotificationPicker({
                         <Button className='w-full' onClick={handleCustomSubmit}>
                             Set interval
                         </Button>
-                    </div>
+                    </Field.Root>
 
                     <Button variant='outline' className='w-full' onClick={onCancel}>
                         Cancel

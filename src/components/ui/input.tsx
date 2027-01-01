@@ -1,10 +1,10 @@
-import { type ComponentProps } from 'react';
+import { Input as InputPrimitive } from '@base-ui/react/input';
 
-import { cn } from '@/lib/utils';
+import { cn, type StyledProps } from '@/lib/utils';
 
-function Input({ className, type, ...props }: ComponentProps<'input'>) {
+function Input({ className, type, ...props }: StyledProps<typeof InputPrimitive>) {
     return (
-        <input
+        <InputPrimitive
             type={type}
             data-slot='input'
             className={cn(

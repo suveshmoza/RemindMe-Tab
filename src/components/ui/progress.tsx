@@ -1,9 +1,8 @@
-import { type ComponentProps } from 'react';
-import * as ProgressPrimitive from '@radix-ui/react-progress';
+import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 
-import { cn } from '@/lib/utils';
+import { cn, type StyledProps } from '@/lib/utils';
 
-function Progress({ className, value, ...props }: ComponentProps<typeof ProgressPrimitive.Root>) {
+function Progress({ className, value, ...props }: StyledProps<typeof ProgressPrimitive.Root>) {
     return (
         <ProgressPrimitive.Root
             data-slot='progress'
@@ -16,8 +15,7 @@ function Progress({ className, value, ...props }: ComponentProps<typeof Progress
         >
             <ProgressPrimitive.Indicator
                 data-slot='progress-indicator'
-                className='bg-primary h-full w-full flex-1 transition-all'
-                style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
+                className='bg-primary transition-[width]'
             />
         </ProgressPrimitive.Root>
     );
