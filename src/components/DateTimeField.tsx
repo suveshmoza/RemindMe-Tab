@@ -13,22 +13,6 @@ interface Props {
     className: string;
 }
 
-export function DateTimeField(props: Props) {
-    // Firefox's native calendar can open behind the extension panel.
-    if (import.meta.env.FIREFOX) return <PopupDateTimeField {...props} />;
-    return (
-        <input
-            type='datetime-local'
-            aria-label='Date and time'
-            className={props.className}
-            value={props.value}
-            min={formatLocalDateTime(Date.now())}
-            onChange={(event) => props.onChange(event.target.value)}
-            required
-        />
-    );
-}
-
 function timeOptions(count: number) {
     return Object.fromEntries(
         Array.from({ length: count }, (_, i) => [i, String(i).padStart(2, '0')])
@@ -40,7 +24,7 @@ const minutes = timeOptions(60);
 const navigation =
     'grid size-8 place-items-center rounded-full hover:bg-accent disabled:opacity-30';
 
-function PopupDateTimeField({ value, onChange, className }: Props) {
+export function DateTimeField({ value, onChange, className }: Props) {
     const [open, setOpen] = useState(false);
     const [draft, setDraft] = useState(value);
     const [day, hour, minute] = draft.split(/[T:]/);
