@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { format } from 'date-fns';
 import { Repeat2 } from 'lucide-react';
 import type { RecurrencePattern, RecurrenceEndCondition, RecurrenceRule } from '@/types/reminder';
-import { NativeSelect } from '@/components/ui/native-select';
+import { OptionMenu } from '@/components/ui/option-menu';
 
 export function readRecurrence(
     form: HTMLFormElement,
@@ -40,19 +40,21 @@ export function RecurrenceFields({ initial, minDate }: RecurrenceFieldsProps) {
                 <label htmlFor={id + '-repeat'}>
                     <Repeat2 size={17} /> Repeat
                 </label>
-                <NativeSelect
+                <OptionMenu
                     id={id + '-repeat'}
                     name='repeat'
+                    label='Repeat'
                     value={repeat}
-                    onChange={(e) => setRepeat(e.target.value as typeof repeat)}
-                >
-                    <option value='never'>Never</option>
-                    <option value='daily'>Daily</option>
-                    <option value='weekly'>Weekly</option>
-                    <option value='every-n-minutes'>Custom minutes</option>
-                    <option value='every-n-hours'>Custom hours</option>
-                    <option value='every-n-days'>Custom days</option>
-                </NativeSelect>
+                    onValueChange={setRepeat}
+                    options={{
+                        never: 'Never',
+                        daily: 'Daily',
+                        weekly: 'Weekly',
+                        'every-n-minutes': 'Custom minutes',
+                        'every-n-hours': 'Custom hours',
+                        'every-n-days': 'Custom days',
+                    }}
+                />
             </div>
 
             {repeat.startsWith('every-n-') && (
@@ -75,16 +77,18 @@ export function RecurrenceFields({ initial, minDate }: RecurrenceFieldsProps) {
             {repeat !== 'never' && (
                 <div className='form-row'>
                     <label htmlFor={id + '-end'}>Ends</label>
-                    <NativeSelect
+                    <OptionMenu
                         id={id + '-end'}
                         name='end'
+                        label='Ends'
                         value={end}
-                        onChange={(e) => setEnd(e.target.value as RecurrenceEndCondition)}
-                    >
-                        <option value='forever'>Never</option>
-                        <option value='after-occurrences'>After N times</option>
-                        <option value='until-date'>On a date</option>
-                    </NativeSelect>
+                        onValueChange={setEnd}
+                        options={{
+                            forever: 'Never',
+                            'after-occurrences': 'After N times',
+                            'until-date': 'On a date',
+                        }}
+                    />
                 </div>
             )}
 

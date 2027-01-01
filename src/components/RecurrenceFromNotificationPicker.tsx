@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { NativeSelect } from '@/components/ui/native-select';
+import { OptionMenu } from '@/components/ui/option-menu';
 import {
     Dialog,
     DialogContent,
@@ -81,17 +81,12 @@ export function RecurrenceFromNotificationPicker({
                                 className='flex-1 h-9 min-w-0 rounded-md border border-input text-sm shadow-none'
                             />
                             <div className='flex-1'>
-                                <NativeSelect
-                                    className='w-full'
-                                    aria-label='Interval unit'
+                                <OptionMenu
+                                    label='Interval unit'
                                     value={customUnit}
-                                    onChange={(e) =>
-                                        setCustomUnit(e.target.value as 'minutes' | 'hours')
-                                    }
-                                >
-                                    <option value='minutes'>Minutes</option>
-                                    <option value='hours'>Hours</option>
-                                </NativeSelect>
+                                    onValueChange={setCustomUnit}
+                                    options={{ minutes: 'Minutes', hours: 'Hours' }}
+                                />
                             </div>
                         </div>
                         <Button className='w-full' onClick={handleCustomSubmit}>

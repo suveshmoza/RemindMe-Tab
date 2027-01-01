@@ -204,7 +204,7 @@ body {
     box-shadow: 0 2px 4px #2159df24;
 }
 form input,
-form select {
+form .option-menu {
     height: 38px;
     min-width: 0;
     border: 1px solid var(--color-input);
@@ -214,7 +214,7 @@ form select {
     background: white;
     box-shadow: none;
 }
-form select:hover,
+form .option-menu:hover,
 form input:hover {
     border-color: #8cb5ff;
 }
@@ -225,16 +225,13 @@ form input {
     width: 100%;
     padding: 0 9px;
 }
-form select {
-    padding-block: 0;
-}
 .duration-fields {
     grid-template-columns: 1fr 1.35fr;
     gap: 10px;
     margin-top: 12px;
 }
 .duration-fields input,
-.duration-fields select {
+.duration-fields .option-menu {
     font-size: 14px;
     height: 41px;
     padding-left: 13px;
@@ -253,7 +250,7 @@ form select {
 .form-row label svg {
     color: var(--color-muted-foreground);
 }
-.form-row [data-slot='native-select-wrapper'],
+.form-row .option-menu,
 .form-row > input,
 .inline-field {
     width: 156px;
@@ -304,7 +301,7 @@ form select {
         margin-top: 6px;
     }
     input,
-    select,
+    .option-menu,
     .form-row {
         height: 34px;
         min-height: 34px;

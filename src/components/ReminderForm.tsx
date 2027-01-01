@@ -7,7 +7,7 @@ import { RecurrenceFields, readRecurrence } from '@/components/RecurrenceFields'
 import type { TabInfo } from '@/types/tab';
 import { DEFAULT_REMINDER_DELAY_MS } from '@/constants';
 import { isValidFutureTime } from '@/utils/reminder-helpers';
-import { NativeSelect } from '@/components/ui/native-select';
+import { OptionMenu } from '@/components/ui/option-menu';
 import { SiteIcon } from '@/components/SiteIcon';
 import { siteDetails } from '@/utils/site';
 
@@ -125,15 +125,12 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
                                 onChange={(e) => setDuration(e.target.value)}
                                 required
                             />
-                            <NativeSelect
+                            <OptionMenu
+                                label='Duration unit'
                                 value={unit}
-                                aria-label='Duration unit'
-                                onChange={(e) => setUnit(e.target.value as DurationUnit)}
-                            >
-                                <option value='minutes'>Minutes</option>
-                                <option value='hours'>Hours</option>
-                                <option value='days'>Days</option>
-                            </NativeSelect>
+                                onValueChange={setUnit}
+                                options={{ minutes: 'Minutes', hours: 'Hours', days: 'Days' }}
+                            />
                         </div>
                         <div className='presets' role='group' aria-label='Quick reminders'>
                             {presets.map((preset) => {
