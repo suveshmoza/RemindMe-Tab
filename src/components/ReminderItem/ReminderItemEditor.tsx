@@ -1,3 +1,4 @@
+import { DateTimeField } from '@/components/DateTimeField';
 import { memo, useState } from 'react';
 import { formatLocalDateTime } from '@/utils/reminder-helpers';
 import { Check, X } from 'lucide-react';
@@ -33,14 +34,7 @@ export const ReminderItemEditor = memo(function ReminderItemEditor({
         >
             <label className='block text-xs font-semibold'>
                 Date and time
-                <input
-                    type='datetime-local'
-                    value={dateTime}
-                    onChange={(e) => setDateTime(e.target.value)}
-                    min={now}
-                    className='mt-1.5'
-                    required
-                />
+                <DateTimeField className='mt-1.5' value={dateTime} onChange={setDateTime} />
             </label>
             <RecurrenceFields initial={recurrence} minDate={(dateTime || now).slice(0, 10)} />
             <div className='grid grid-cols-2 gap-2'>

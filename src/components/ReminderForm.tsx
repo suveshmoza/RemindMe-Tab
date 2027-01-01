@@ -1,3 +1,4 @@
+import { DateTimeField } from '@/components/DateTimeField';
 import { format, isValid } from 'date-fns';
 import { Bell, CalendarDays, Check, Clock3 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
@@ -155,17 +156,13 @@ export function ReminderForm({ onSubmit, currentTab }: ReminderFormProps) {
                         </div>
                     </>
                 ) : (
-                    <input
-                        aria-label='Date and time'
-                        type='datetime-local'
+                    <DateTimeField
                         className='mt-3'
-                        min={formatLocalDateTime(Date.now())}
                         value={dateTime}
-                        onChange={(e) => {
-                            setDateTime(e.target.value);
+                        onChange={(value) => {
+                            setDateTime(value);
                             setExpired(false);
                         }}
-                        required
                     />
                 )}
                 {invalidDelay && (
